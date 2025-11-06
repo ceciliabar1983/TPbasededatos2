@@ -1,0 +1,12 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="LAPTOP-8R33PR1M.db_datawarehouse_2025_G09"
+  DTS:DTSID="{82032079-3C2A-4718-8603-13FDEDB38E86}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=LAPTOP-8R33PR1M;Initial Catalog=db_datawarehouse_2025_G09;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-TP BASEDATOS2 2025 G09-{82032079-3C2A-4718-8603-13FDEDB38E86}LAPTOP-8R33PR1M.db_datawarehouse_2025_G09;Auto Translate=False;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

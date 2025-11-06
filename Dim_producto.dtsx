@@ -1,0 +1,2964 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="10/22/2025 9:15:45 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="LAPTOP-8R33PR1M"
+  DTS:CreatorName="LAPTOP-8R33PR1M\fabri"
+  DTS:DTSID="{C272A189-5815-4485-8DA6-8B2203F710CB}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="11274"
+  DTS:ObjectName="Dim_producto"
+  DTS:PackageType="5"
+  DTS:VersionBuild="75"
+  DTS:VersionGUID="{AEEB4EA4-34DB-48F0-A1A6-1408E6AFD933}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Producto txt]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{CF036632-12BA-4BED-8F4B-E80BFEB3E90C}"
+      DTS:ObjectName="Producto txt">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="11274"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="C:\Fuentes de datos TP\Products.txt">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ProductoId"
+              DTS:DTSID="{925BCCE2-7D2D-4298-BF79-F11DBABF2CAD}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x007C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="DescProducto"
+              DTS:DTSID="{FE3D9DC3-7596-4CF4-BA19-6158BB75754F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="PresentacionProducto"
+              DTS:DTSID="{997F1E0A-8990-4F2F-B17D-A6671918898A}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Carga Dim Producto"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{99316178-5524-4A01-8B7F-FA1F22DBC3D4}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Carga Dim Producto"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Carga Dim Producto\Insertar destino"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Insertar destino"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[Dim_productos_G09]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carga Dim Producto\Insertar destino.Connections[OleDbConnection]"
+                  connectionManagerID="{82032079-3C2A-4718-8603-13FDEDB38E86}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[LAPTOP-8R33PR1M.db_datawarehouse_2025_G09]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Carga Dim Producto\Insertar destino.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Carga Dim Producto\Insertar destino.Inputs[OLE DB Destination Input].Columns[ProductoID]"
+                      cachedDataType="i4"
+                      cachedName="ProductoID"
+                      externalMetadataColumnId="Package\Carga Dim Producto\Insertar destino.Inputs[OLE DB Destination Input].ExternalColumns[ProductoID]"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[ProductoID]" />
+                    <inputColumn
+                      refId="Package\Carga Dim Producto\Insertar destino.Inputs[OLE DB Destination Input].Columns[DescProducto]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="DescProducto"
+                      externalMetadataColumnId="Package\Carga Dim Producto\Insertar destino.Inputs[OLE DB Destination Input].ExternalColumns[DescProducto]"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[DescProducto]" />
+                    <inputColumn
+                      refId="Package\Carga Dim Producto\Insertar destino.Inputs[OLE DB Destination Input].Columns[PresentacionProducto]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="PresentacionProducto"
+                      externalMetadataColumnId="Package\Carga Dim Producto\Insertar destino.Inputs[OLE DB Destination Input].ExternalColumns[PresentacionProducto]"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[PresentacionProducto]" />
+                    <inputColumn
+                      refId="Package\Carga Dim Producto\Insertar destino.Inputs[OLE DB Destination Input].Columns[TipoProducto]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="TipoProducto"
+                      externalMetadataColumnId="Package\Carga Dim Producto\Insertar destino.Inputs[OLE DB Destination Input].ExternalColumns[TipoProducto]"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[TipoProducto]" />
+                    <inputColumn
+                      refId="Package\Carga Dim Producto\Insertar destino.Inputs[OLE DB Destination Input].Columns[Capacidad]"
+                      cachedDataType="i4"
+                      cachedName="Capacidad"
+                      externalMetadataColumnId="Package\Carga Dim Producto\Insertar destino.Inputs[OLE DB Destination Input].ExternalColumns[Capacidad]"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[Capacidad]" />
+                    <inputColumn
+                      refId="Package\Carga Dim Producto\Insertar destino.Inputs[OLE DB Destination Input].Columns[Unidad]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Unidad"
+                      externalMetadataColumnId="Package\Carga Dim Producto\Insertar destino.Inputs[OLE DB Destination Input].ExternalColumns[Unidad]"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[Unidad]" />
+                    <inputColumn
+                      refId="Package\Carga Dim Producto\Insertar destino.Inputs[OLE DB Destination Input].Columns[EsLata]"
+                      cachedDataType="i4"
+                      cachedName="EsLata"
+                      externalMetadataColumnId="Package\Carga Dim Producto\Insertar destino.Inputs[OLE DB Destination Input].ExternalColumns[EsLata]"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[EsLata]" />
+                    <inputColumn
+                      refId="Package\Carga Dim Producto\Insertar destino.Inputs[OLE DB Destination Input].Columns[CapacidadLitros]"
+                      cachedDataType="numeric"
+                      cachedName="CapacidadLitros"
+                      cachedPrecision="10"
+                      cachedScale="3"
+                      externalMetadataColumnId="Package\Carga Dim Producto\Insertar destino.Inputs[OLE DB Destination Input].ExternalColumns[CapacidadLitros]"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[CapacidadLitros]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\Insertar destino.Inputs[OLE DB Destination Input].ExternalColumns[Producto_Key]"
+                      dataType="i4"
+                      name="Producto_Key" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\Insertar destino.Inputs[OLE DB Destination Input].ExternalColumns[ProductoID]"
+                      dataType="i4"
+                      name="ProductoID" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\Insertar destino.Inputs[OLE DB Destination Input].ExternalColumns[DescProducto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="DescProducto" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\Insertar destino.Inputs[OLE DB Destination Input].ExternalColumns[PresentacionProducto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="PresentacionProducto" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\Insertar destino.Inputs[OLE DB Destination Input].ExternalColumns[TipoProducto]"
+                      dataType="wstr"
+                      length="50"
+                      name="TipoProducto" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\Insertar destino.Inputs[OLE DB Destination Input].ExternalColumns[Capacidad]"
+                      dataType="i4"
+                      name="Capacidad" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\Insertar destino.Inputs[OLE DB Destination Input].ExternalColumns[Unidad]"
+                      dataType="wstr"
+                      length="5"
+                      name="Unidad" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\Insertar destino.Inputs[OLE DB Destination Input].ExternalColumns[EsLata]"
+                      dataType="i4"
+                      name="EsLata" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\Insertar destino.Inputs[OLE DB Destination Input].ExternalColumns[CapacidadLitros]"
+                      dataType="numeric"
+                      name="CapacidadLitros"
+                      precision="10"
+                      scale="3" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Carga Dim Producto\Insertar destino.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Carga Dim Producto\Insertar destino.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga Dim Producto\Insertar destino.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carga Dim Producto\Insertar destino.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carga Dim Producto\Insertar destino.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carga Dim Producto\Insertar destino.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Carga Dim Producto\int_productos_G09"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="int_productos_G09"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[int_productos_G09]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carga Dim Producto\int_productos_G09.Connections[OleDbConnection]"
+                  connectionManagerID="{1FC87AC0-954A-4E9A-94D7-ACCF9DB7B58C}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[LAPTOP-8R33PR1M.db_intermedia_2025_G09]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[DescProducto]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].ExternalColumns[DescProducto]"
+                      length="50"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[DescProducto]"
+                      name="DescProducto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[PresentacionProducto]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].ExternalColumns[PresentacionProducto]"
+                      length="50"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[PresentacionProducto]"
+                      name="PresentacionProducto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[TipoProducto]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].ExternalColumns[TipoProducto]"
+                      length="50"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[TipoProducto]"
+                      name="TipoProducto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[Capacidad]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].ExternalColumns[Capacidad]"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[Capacidad]"
+                      name="Capacidad"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[Unidad]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].ExternalColumns[Unidad]"
+                      length="50"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[Unidad]"
+                      name="Unidad"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[EsLata]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].ExternalColumns[EsLata]"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[EsLata]"
+                      name="EsLata"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[CapacidadLitros]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].ExternalColumns[CapacidadLitros]"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[CapacidadLitros]"
+                      name="CapacidadLitros"
+                      precision="10"
+                      scale="3"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[ProductoID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].ExternalColumns[ProductoID]"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[ProductoID]"
+                      name="ProductoID"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].ExternalColumns[DescProducto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="DescProducto" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].ExternalColumns[PresentacionProducto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="PresentacionProducto" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].ExternalColumns[TipoProducto]"
+                      dataType="wstr"
+                      length="50"
+                      name="TipoProducto" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].ExternalColumns[Capacidad]"
+                      dataType="i4"
+                      name="Capacidad" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].ExternalColumns[Unidad]"
+                      dataType="wstr"
+                      length="5"
+                      name="Unidad" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].ExternalColumns[EsLata]"
+                      dataType="i4"
+                      name="EsLata" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].ExternalColumns[CapacidadLitros]"
+                      dataType="numeric"
+                      name="CapacidadLitros"
+                      precision="10"
+                      scale="3" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].ExternalColumns[ProductoID]"
+                      dataType="i4"
+                      name="ProductoID" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Error Output].Columns[ProductoID]"
+                      dataType="i4"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Error Output].Columns[ProductoID]"
+                      name="ProductoID" />
+                    <outputColumn
+                      refId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Error Output].Columns[DescProducto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Error Output].Columns[DescProducto]"
+                      name="DescProducto" />
+                    <outputColumn
+                      refId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Error Output].Columns[PresentacionProducto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Error Output].Columns[PresentacionProducto]"
+                      name="PresentacionProducto" />
+                    <outputColumn
+                      refId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Error Output].Columns[TipoProducto]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Error Output].Columns[TipoProducto]"
+                      name="TipoProducto" />
+                    <outputColumn
+                      refId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Error Output].Columns[Capacidad]"
+                      dataType="i4"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Error Output].Columns[Capacidad]"
+                      name="Capacidad" />
+                    <outputColumn
+                      refId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Error Output].Columns[Unidad]"
+                      dataType="wstr"
+                      length="5"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Error Output].Columns[Unidad]"
+                      name="Unidad" />
+                    <outputColumn
+                      refId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Error Output].Columns[EsLata]"
+                      dataType="i4"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Error Output].Columns[EsLata]"
+                      name="EsLata" />
+                    <outputColumn
+                      refId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Error Output].Columns[CapacidadLitros]"
+                      dataType="numeric"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Error Output].Columns[CapacidadLitros]"
+                      name="CapacidadLitros"
+                      precision="10"
+                      scale="3" />
+                    <outputColumn
+                      refId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Carga Dim Producto\OLE DB Command"
+              componentClassID="Microsoft.OLEDBCommand"
+              contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Runs an SQL statement for each row in a data flow. For example, call a 'new employee setup' stored procedure for each row in the 'new employees' table. Note: running an SQL statement for each row of a large data flow may take a long time."
+              name="OLE DB Command"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [dbo].[Dim_productos_G09] SET [CapacidadLitros] = ?,[DescProducto] = ?,[EsLata] = ?,[PresentacionProducto] = ?,[TipoProducto] = ?,[Unidad] = ? WHERE [Capacidad] = ? AND [ProductoID] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carga Dim Producto\OLE DB Command.Connections[OleDbConnection]"
+                  connectionManagerID="{82032079-3C2A-4718-8603-13FDEDB38E86}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[LAPTOP-8R33PR1M.db_datawarehouse_2025_G09]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Carga Dim Producto\OLE DB Command.Inputs[OLE DB Command Input]"
+                  errorOrTruncationOperation="Command Execution"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Command Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Carga Dim Producto\OLE DB Command.Inputs[OLE DB Command Input].Columns[Capacidad]"
+                      cachedDataType="i4"
+                      cachedName="Capacidad"
+                      externalMetadataColumnId="Package\Carga Dim Producto\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_6]"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[Capacidad]" />
+                    <inputColumn
+                      refId="Package\Carga Dim Producto\OLE DB Command.Inputs[OLE DB Command Input].Columns[CapacidadLitros]"
+                      cachedDataType="numeric"
+                      cachedName="CapacidadLitros"
+                      cachedPrecision="10"
+                      cachedScale="3"
+                      externalMetadataColumnId="Package\Carga Dim Producto\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[CapacidadLitros]" />
+                    <inputColumn
+                      refId="Package\Carga Dim Producto\OLE DB Command.Inputs[OLE DB Command Input].Columns[DescProducto]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="DescProducto"
+                      externalMetadataColumnId="Package\Carga Dim Producto\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[DescProducto]" />
+                    <inputColumn
+                      refId="Package\Carga Dim Producto\OLE DB Command.Inputs[OLE DB Command Input].Columns[EsLata]"
+                      cachedDataType="i4"
+                      cachedName="EsLata"
+                      externalMetadataColumnId="Package\Carga Dim Producto\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[EsLata]" />
+                    <inputColumn
+                      refId="Package\Carga Dim Producto\OLE DB Command.Inputs[OLE DB Command Input].Columns[PresentacionProducto]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="PresentacionProducto"
+                      externalMetadataColumnId="Package\Carga Dim Producto\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_3]"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[PresentacionProducto]" />
+                    <inputColumn
+                      refId="Package\Carga Dim Producto\OLE DB Command.Inputs[OLE DB Command Input].Columns[ProductoID]"
+                      cachedDataType="i4"
+                      cachedName="ProductoID"
+                      externalMetadataColumnId="Package\Carga Dim Producto\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_7]"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[ProductoID]" />
+                    <inputColumn
+                      refId="Package\Carga Dim Producto\OLE DB Command.Inputs[OLE DB Command Input].Columns[TipoProducto]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="TipoProducto"
+                      externalMetadataColumnId="Package\Carga Dim Producto\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_4]"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[TipoProducto]" />
+                    <inputColumn
+                      refId="Package\Carga Dim Producto\OLE DB Command.Inputs[OLE DB Command Input].Columns[Unidad]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Unidad"
+                      externalMetadataColumnId="Package\Carga Dim Producto\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_5]"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[Unidad]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      dataType="numeric"
+                      name="Param_0"
+                      precision="10"
+                      scale="3">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Param_1">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      dataType="i4"
+                      name="Param_2">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_3]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Param_3">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_4]"
+                      dataType="wstr"
+                      length="50"
+                      name="Param_4">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_5]"
+                      dataType="wstr"
+                      length="5"
+                      name="Param_5">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_6]"
+                      dataType="i4"
+                      name="Param_6">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_7]"
+                      dataType="i4"
+                      name="Param_7">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Carga Dim Producto\OLE DB Command.Outputs[OLE DB Command Output]"
+                  exclusionGroup="1"
+                  name="OLE DB Command Output"
+                  synchronousInputId="Package\Carga Dim Producto\OLE DB Command.Inputs[OLE DB Command Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Carga Dim Producto\OLE DB Command.Outputs[OLE DB Command Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Command Error Output"
+                  synchronousInputId="Package\Carga Dim Producto\OLE DB Command.Inputs[OLE DB Command Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga Dim Producto\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carga Dim Producto\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carga Dim Producto\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carga Dim Producto\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Carga Dim Producto\OLE DB Command 1"
+              componentClassID="Microsoft.OLEDBCommand"
+              contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Runs an SQL statement for each row in a data flow. For example, call a 'new employee setup' stored procedure for each row in the 'new employees' table. Note: running an SQL statement for each row of a large data flow may take a long time."
+              name="OLE DB Command 1"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [dbo].[Dim_productos_G09] SET [CapacidadLitros] = ?,[DescProducto] = ?,[EsLata] = ?,[PresentacionProducto] = ?,[TipoProducto] = ?,[Unidad] = ? WHERE [Capacidad] = ? AND [ProductoID] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carga Dim Producto\OLE DB Command 1.Connections[OleDbConnection]"
+                  connectionManagerID="{82032079-3C2A-4718-8603-13FDEDB38E86}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[LAPTOP-8R33PR1M.db_datawarehouse_2025_G09]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Carga Dim Producto\OLE DB Command 1.Inputs[OLE DB Command Input]"
+                  errorOrTruncationOperation="Command Execution"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Command Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Carga Dim Producto\OLE DB Command 1.Inputs[OLE DB Command Input].Columns[Capacidad]"
+                      cachedDataType="i4"
+                      cachedName="Capacidad"
+                      externalMetadataColumnId="Package\Carga Dim Producto\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_6]"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[Capacidad]" />
+                    <inputColumn
+                      refId="Package\Carga Dim Producto\OLE DB Command 1.Inputs[OLE DB Command Input].Columns[CapacidadLitros]"
+                      cachedDataType="numeric"
+                      cachedName="CapacidadLitros"
+                      cachedPrecision="10"
+                      cachedScale="3"
+                      externalMetadataColumnId="Package\Carga Dim Producto\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[CapacidadLitros]" />
+                    <inputColumn
+                      refId="Package\Carga Dim Producto\OLE DB Command 1.Inputs[OLE DB Command Input].Columns[DescProducto]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="DescProducto"
+                      externalMetadataColumnId="Package\Carga Dim Producto\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[DescProducto]" />
+                    <inputColumn
+                      refId="Package\Carga Dim Producto\OLE DB Command 1.Inputs[OLE DB Command Input].Columns[EsLata]"
+                      cachedDataType="i4"
+                      cachedName="EsLata"
+                      externalMetadataColumnId="Package\Carga Dim Producto\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[EsLata]" />
+                    <inputColumn
+                      refId="Package\Carga Dim Producto\OLE DB Command 1.Inputs[OLE DB Command Input].Columns[PresentacionProducto]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="PresentacionProducto"
+                      externalMetadataColumnId="Package\Carga Dim Producto\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_3]"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[PresentacionProducto]" />
+                    <inputColumn
+                      refId="Package\Carga Dim Producto\OLE DB Command 1.Inputs[OLE DB Command Input].Columns[ProductoID]"
+                      cachedDataType="i4"
+                      cachedName="ProductoID"
+                      externalMetadataColumnId="Package\Carga Dim Producto\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_7]"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[ProductoID]" />
+                    <inputColumn
+                      refId="Package\Carga Dim Producto\OLE DB Command 1.Inputs[OLE DB Command Input].Columns[TipoProducto]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="TipoProducto"
+                      externalMetadataColumnId="Package\Carga Dim Producto\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_4]"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[TipoProducto]" />
+                    <inputColumn
+                      refId="Package\Carga Dim Producto\OLE DB Command 1.Inputs[OLE DB Command Input].Columns[Unidad]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Unidad"
+                      externalMetadataColumnId="Package\Carga Dim Producto\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_5]"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[Unidad]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      dataType="numeric"
+                      name="Param_0"
+                      precision="10"
+                      scale="3">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Param_1">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      dataType="i4"
+                      name="Param_2">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_3]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Param_3">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_4]"
+                      dataType="wstr"
+                      length="50"
+                      name="Param_4">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_5]"
+                      dataType="wstr"
+                      length="5"
+                      name="Param_5">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_6]"
+                      dataType="i4"
+                      name="Param_6">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_7]"
+                      dataType="i4"
+                      name="Param_7">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Carga Dim Producto\OLE DB Command 1.Outputs[OLE DB Command Output]"
+                  exclusionGroup="1"
+                  name="OLE DB Command Output"
+                  synchronousInputId="Package\Carga Dim Producto\OLE DB Command 1.Inputs[OLE DB Command Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Carga Dim Producto\OLE DB Command 1.Outputs[OLE DB Command Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Command Error Output"
+                  synchronousInputId="Package\Carga Dim Producto\OLE DB Command 1.Inputs[OLE DB Command Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga Dim Producto\OLE DB Command 1.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carga Dim Producto\OLE DB Command 1.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carga Dim Producto\OLE DB Command 1.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carga Dim Producto\OLE DB Command 1.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Carga Dim Producto\Slowly Changing Dimension"
+              componentClassID="Microsoft.SCD"
+              contactInfo="Slowly Changing Dimension;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;3"
+              description="Updates a SQL Server Analysis Services data warehouse dimension. Update dimension records that are already present and  insert dimension records that aren't. For example, update the DimProduct table of the AdventureWorksDW OLAP database with data from the Products table in the AdventureWorks OLTP database."
+              name="Slowly Changing Dimension"
+              version="3">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SELECT statement used to create a schema rowset."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT [Capacidad], [CapacidadLitros], [DescProducto], [EsLata], [PresentacionProducto], [ProductoID], [TipoProducto], [Unidad] FROM [dbo].[Dim_productos_G09]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the WHERE clause in the SELECT statement that selects the current row among rows with identical business keys."
+                  name="CurrentRowWhere"></property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether historical attribute updates are directed to the transformation output for changing attribute updates."
+                  name="UpdateChangingAttributeHistory">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the transformation fails when columns with fixed attributes contain changes."
+                  name="FailOnFixedAttributeChange">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the column name for the inferred member."
+                  name="InferredMemberIndicator"></property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether inferred member updates are detected."
+                  name="EnableInferredMember">true</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the transformation fails when a lookup of an existing record fails."
+                  name="FailOnLookupFailure">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies that all rows in the input are new or the transformation detects the change type."
+                  name="IncomingRowChangeType"
+                  typeConverter="IncomingRowChangeType">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carga Dim Producto\Slowly Changing Dimension.Connections[LookupConnection]"
+                  connectionManagerID="{82032079-3C2A-4718-8603-13FDEDB38E86}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[LAPTOP-8R33PR1M.db_datawarehouse_2025_G09]"
+                  description="Defines the connection to use for lookups in the dimension table"
+                  name="LookupConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Carga Dim Producto\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input]"
+                  name="Slowly Changing Dimension Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Carga Dim Producto\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].Columns[Capacidad]"
+                      cachedDataType="i4"
+                      cachedName="Capacidad"
+                      externalMetadataColumnId="Package\Carga Dim Producto\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[Capacidad]"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[Capacidad]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Carga Dim Producto\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].Columns[CapacidadLitros]"
+                      cachedDataType="numeric"
+                      cachedName="CapacidadLitros"
+                      cachedPrecision="10"
+                      cachedScale="3"
+                      externalMetadataColumnId="Package\Carga Dim Producto\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[CapacidadLitros]"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[CapacidadLitros]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">2</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Carga Dim Producto\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].Columns[DescProducto]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="DescProducto"
+                      externalMetadataColumnId="Package\Carga Dim Producto\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[DescProducto]"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[DescProducto]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">2</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Carga Dim Producto\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].Columns[EsLata]"
+                      cachedDataType="i4"
+                      cachedName="EsLata"
+                      externalMetadataColumnId="Package\Carga Dim Producto\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[EsLata]"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[EsLata]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">2</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Carga Dim Producto\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].Columns[PresentacionProducto]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="PresentacionProducto"
+                      externalMetadataColumnId="Package\Carga Dim Producto\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[PresentacionProducto]"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[PresentacionProducto]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">2</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Carga Dim Producto\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].Columns[ProductoID]"
+                      cachedDataType="i4"
+                      cachedName="ProductoID"
+                      externalMetadataColumnId="Package\Carga Dim Producto\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[ProductoID]"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[ProductoID]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Carga Dim Producto\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].Columns[TipoProducto]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="TipoProducto"
+                      externalMetadataColumnId="Package\Carga Dim Producto\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[TipoProducto]"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[TipoProducto]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">2</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Carga Dim Producto\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].Columns[Unidad]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Unidad"
+                      externalMetadataColumnId="Package\Carga Dim Producto\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[Unidad]"
+                      lineageId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output].Columns[Unidad]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">2</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[Capacidad]"
+                      dataType="i4"
+                      name="Capacidad" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[CapacidadLitros]"
+                      dataType="numeric"
+                      name="CapacidadLitros"
+                      precision="10"
+                      scale="3" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[DescProducto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="DescProducto" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[EsLata]"
+                      dataType="i4"
+                      name="EsLata" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[PresentacionProducto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="PresentacionProducto" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[ProductoID]"
+                      dataType="i4"
+                      name="ProductoID" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[TipoProducto]"
+                      dataType="wstr"
+                      length="50"
+                      name="TipoProducto" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Dim Producto\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[Unidad]"
+                      dataType="wstr"
+                      length="5"
+                      name="Unidad" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Carga Dim Producto\Slowly Changing Dimension.Outputs[Unchanged Output]"
+                  description="Unchanged rows"
+                  exclusionGroup="1"
+                  name="Unchanged Output"
+                  synchronousInputId="Package\Carga Dim Producto\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Carga Dim Producto\Slowly Changing Dimension.Outputs[New Output]"
+                  description="New rows"
+                  exclusionGroup="1"
+                  name="New Output"
+                  synchronousInputId="Package\Carga Dim Producto\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Carga Dim Producto\Slowly Changing Dimension.Outputs[Fixed Attribute Output]"
+                  description="Rows with changes in columns tagged FixedAttribute"
+                  exclusionGroup="1"
+                  name="Fixed Attribute Output"
+                  synchronousInputId="Package\Carga Dim Producto\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Carga Dim Producto\Slowly Changing Dimension.Outputs[Changing Attribute Updates Output]"
+                  description="These rows contain new information for ChangingAttribute (Type 1) column changes"
+                  exclusionGroup="1"
+                  name="Changing Attribute Updates Output"
+                  synchronousInputId="Package\Carga Dim Producto\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Carga Dim Producto\Slowly Changing Dimension.Outputs[Historical Attribute Inserts Output]"
+                  description="HistoricalAttribute (Type 2) changes result in these new rows"
+                  exclusionGroup="2"
+                  name="Historical Attribute Inserts Output"
+                  synchronousInputId="Package\Carga Dim Producto\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Carga Dim Producto\Slowly Changing Dimension.Outputs[Inferred Member Updates Output]"
+                  description="Information to update unpopulated initial dimension row"
+                  exclusionGroup="1"
+                  name="Inferred Member Updates Output"
+                  synchronousInputId="Package\Carga Dim Producto\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Carga Dim Producto.Paths[Changing Attribute Updates Output]"
+              endId="Package\Carga Dim Producto\OLE DB Command 1.Inputs[OLE DB Command Input]"
+              name="Changing Attribute Updates Output"
+              startId="Package\Carga Dim Producto\Slowly Changing Dimension.Outputs[Changing Attribute Updates Output]" />
+            <path
+              refId="Package\Carga Dim Producto.Paths[Inferred Member Updates Output]"
+              endId="Package\Carga Dim Producto\OLE DB Command.Inputs[OLE DB Command Input]"
+              name="Inferred Member Updates Output"
+              startId="Package\Carga Dim Producto\Slowly Changing Dimension.Outputs[Inferred Member Updates Output]" />
+            <path
+              refId="Package\Carga Dim Producto.Paths[New Output]"
+              endId="Package\Carga Dim Producto\Insertar destino.Inputs[OLE DB Destination Input]"
+              name="New Output"
+              startId="Package\Carga Dim Producto\Slowly Changing Dimension.Outputs[New Output]" />
+            <path
+              refId="Package\Carga Dim Producto.Paths[OLE DB Source Output]"
+              endId="Package\Carga Dim Producto\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input]"
+              name="OLE DB Source Output"
+              startId="Package\Carga Dim Producto\int_productos_G09.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Cargar producto intermedio"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{FE7D6457-FA74-4153-8D82-C578C249F45A}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Cargar producto intermedio"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Cargar producto intermedio\Data Conversion"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Data Conversion"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Cargar producto intermedio\Data Conversion.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Cargar producto intermedio\Data Conversion.Inputs[Data Conversion Input].Columns[ProductoID]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ProductoID"
+                      lineageId="Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Output].Columns[ProductoID]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Cargar producto intermedio\Data Conversion.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\Cargar producto intermedio\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar producto intermedio\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ProductoID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Cargar producto intermedio\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ProductoID]"
+                      name="Copy of ProductoID"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Output].Columns[ProductoID]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Cargar producto intermedio\Data Conversion.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\Cargar producto intermedio\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar producto intermedio\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Cargar producto intermedio\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Cargar producto intermedio\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Cargar producto intermedio\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Cargar producto intermedio\Derived Column"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Derived Column"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Cargar producto intermedio\Derived Column.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Cargar producto intermedio\Derived Column.Inputs[Derived Column Input].Columns[DescProducto]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="DescProducto"
+                      lineageId="Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Output].Columns[DescProducto]" />
+                    <inputColumn
+                      refId="Package\Cargar producto intermedio\Derived Column.Inputs[Derived Column Input].Columns[PresentacionProducto]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="PresentacionProducto"
+                      lineageId="Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Output].Columns[PresentacionProducto]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Cargar producto intermedio\Derived Column.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Cargar producto intermedio\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar producto intermedio\Derived Column.Outputs[Derived Column Output].Columns[TipoProducto]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Cargar producto intermedio\Derived Column.Outputs[Derived Column Output].Columns[TipoProducto]"
+                      name="TipoProducto"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[REVERSE]([SUBSTRING]([REVERSE]([TRIM](#{Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Output].Columns[DescProducto]})),1,[FINDSTRING]([REVERSE]([TRIM](#{Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Output].Columns[DescProducto]}))," ",1) - 1))</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">REVERSE(SUBSTRING(REVERSE(TRIM(DescProducto)),1,FINDSTRING(REVERSE(TRIM(DescProducto))," ",1) - 1))</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Cargar producto intermedio\Derived Column.Outputs[Derived Column Output].Columns[Capacidad]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Cargar producto intermedio\Derived Column.Outputs[Derived Column Output].Columns[Capacidad]"
+                      name="Capacidad"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_I4)[SUBSTRING](#{Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Output].Columns[PresentacionProducto]},1,[FINDSTRING](#{Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Output].Columns[PresentacionProducto]}," ",1) - 1)</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_I4)SUBSTRING(PresentacionProducto,1,FINDSTRING(PresentacionProducto," ",1) - 1)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Cargar producto intermedio\Derived Column.Outputs[Derived Column Output].Columns[Unidad]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="5"
+                      lineageId="Package\Cargar producto intermedio\Derived Column.Outputs[Derived Column Output].Columns[Unidad]"
+                      name="Unidad"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">([FINDSTRING]([LOWER](#{Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Output].Columns[PresentacionProducto]}),"cm3",1) &gt; 0 ? "cm3" : ([FINDSTRING]([LOWER](#{Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Output].Columns[PresentacionProducto]}),"liter",1) &gt; 0 ? "Liter" : ""))</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(FINDSTRING(LOWER(PresentacionProducto),"cm3",1) &gt; 0 ? "cm3" : (FINDSTRING(LOWER(PresentacionProducto),"liter",1) &gt; 0 ? "Liter" : ""))</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Cargar producto intermedio\Derived Column.Outputs[Derived Column Output].Columns[EsLata]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Cargar producto intermedio\Derived Column.Outputs[Derived Column Output].Columns[EsLata]"
+                      name="EsLata"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">([ISNULL](#{Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Output].Columns[PresentacionProducto]}) || [FINDSTRING]([LOWER](#{Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Output].Columns[PresentacionProducto]}),"lata",1) == 0) ? 0 : 1</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(ISNULL(PresentacionProducto) || FINDSTRING(LOWER(PresentacionProducto),"lata",1) == 0) ? 0 : 1</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Cargar producto intermedio\Derived Column.Outputs[Derived Column Output].Columns[CapacidadLitros]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Cargar producto intermedio\Derived Column.Outputs[Derived Column Output].Columns[CapacidadLitros]"
+                      name="CapacidadLitros"
+                      precision="10"
+                      scale="3"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_NUMERIC,10,3)([FINDSTRING]([LOWER](#{Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Output].Columns[PresentacionProducto]}),"cm3",1) &gt; 0 ? (DT_NUMERIC,10,3)((DT_NUMERIC,10,3)[REPLACE]([REPLACE]([SUBSTRING](#{Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Output].Columns[PresentacionProducto]},1,[FINDSTRING](#{Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Output].Columns[PresentacionProducto]}," ",1) - 1),",",".")," ","") / 1000.0) : (DT_NUMERIC,10,3)[REPLACE]([REPLACE]([SUBSTRING](#{Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Output].Columns[PresentacionProducto]},1,[FINDSTRING](#{Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Output].Columns[PresentacionProducto]}," ",1) - 1),",",".")," ",""))</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_NUMERIC,10,3)(FINDSTRING(LOWER(PresentacionProducto),"cm3",1) &gt; 0 ? (DT_NUMERIC,10,3)((DT_NUMERIC,10,3)REPLACE(REPLACE(SUBSTRING(PresentacionProducto,1,FINDSTRING(PresentacionProducto," ",1) - 1),",",".")," ","") / 1000.0) : (DT_NUMERIC,10,3)REPLACE(REPLACE(SUBSTRING(PresentacionProducto,1,FINDSTRING(PresentacionProducto," ",1) - 1),",",".")," ",""))</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Cargar producto intermedio\Derived Column.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Cargar producto intermedio\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar producto intermedio\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Cargar producto intermedio\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Cargar producto intermedio\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Cargar producto intermedio\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Cargar producto intermedio\int_productos_G09"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="int_productos_G09"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[int_productos_G09]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Cargar producto intermedio\int_productos_G09.Connections[OleDbConnection]"
+                  connectionManagerID="{1FC87AC0-954A-4E9A-94D7-ACCF9DB7B58C}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[LAPTOP-8R33PR1M.db_intermedia_2025_G09]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Cargar producto intermedio\int_productos_G09.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Cargar producto intermedio\int_productos_G09.Inputs[OLE DB Destination Input].Columns[DescProducto]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="DescProducto"
+                      externalMetadataColumnId="Package\Cargar producto intermedio\int_productos_G09.Inputs[OLE DB Destination Input].ExternalColumns[DescProducto]"
+                      lineageId="Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Output].Columns[DescProducto]" />
+                    <inputColumn
+                      refId="Package\Cargar producto intermedio\int_productos_G09.Inputs[OLE DB Destination Input].Columns[PresentacionProducto]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="PresentacionProducto"
+                      externalMetadataColumnId="Package\Cargar producto intermedio\int_productos_G09.Inputs[OLE DB Destination Input].ExternalColumns[PresentacionProducto]"
+                      lineageId="Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Output].Columns[PresentacionProducto]" />
+                    <inputColumn
+                      refId="Package\Cargar producto intermedio\int_productos_G09.Inputs[OLE DB Destination Input].Columns[TipoProducto]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="TipoProducto"
+                      externalMetadataColumnId="Package\Cargar producto intermedio\int_productos_G09.Inputs[OLE DB Destination Input].ExternalColumns[TipoProducto]"
+                      lineageId="Package\Cargar producto intermedio\Derived Column.Outputs[Derived Column Output].Columns[TipoProducto]" />
+                    <inputColumn
+                      refId="Package\Cargar producto intermedio\int_productos_G09.Inputs[OLE DB Destination Input].Columns[Capacidad]"
+                      cachedDataType="i4"
+                      cachedName="Capacidad"
+                      externalMetadataColumnId="Package\Cargar producto intermedio\int_productos_G09.Inputs[OLE DB Destination Input].ExternalColumns[Capacidad]"
+                      lineageId="Package\Cargar producto intermedio\Derived Column.Outputs[Derived Column Output].Columns[Capacidad]" />
+                    <inputColumn
+                      refId="Package\Cargar producto intermedio\int_productos_G09.Inputs[OLE DB Destination Input].Columns[Unidad]"
+                      cachedDataType="wstr"
+                      cachedLength="5"
+                      cachedName="Unidad"
+                      externalMetadataColumnId="Package\Cargar producto intermedio\int_productos_G09.Inputs[OLE DB Destination Input].ExternalColumns[Unidad]"
+                      lineageId="Package\Cargar producto intermedio\Derived Column.Outputs[Derived Column Output].Columns[Unidad]" />
+                    <inputColumn
+                      refId="Package\Cargar producto intermedio\int_productos_G09.Inputs[OLE DB Destination Input].Columns[EsLata]"
+                      cachedDataType="i4"
+                      cachedName="EsLata"
+                      externalMetadataColumnId="Package\Cargar producto intermedio\int_productos_G09.Inputs[OLE DB Destination Input].ExternalColumns[EsLata]"
+                      lineageId="Package\Cargar producto intermedio\Derived Column.Outputs[Derived Column Output].Columns[EsLata]" />
+                    <inputColumn
+                      refId="Package\Cargar producto intermedio\int_productos_G09.Inputs[OLE DB Destination Input].Columns[CapacidadLitros]"
+                      cachedDataType="numeric"
+                      cachedName="CapacidadLitros"
+                      cachedPrecision="10"
+                      cachedScale="3"
+                      externalMetadataColumnId="Package\Cargar producto intermedio\int_productos_G09.Inputs[OLE DB Destination Input].ExternalColumns[CapacidadLitros]"
+                      lineageId="Package\Cargar producto intermedio\Derived Column.Outputs[Derived Column Output].Columns[CapacidadLitros]" />
+                    <inputColumn
+                      refId="Package\Cargar producto intermedio\int_productos_G09.Inputs[OLE DB Destination Input].Columns[Copy of ProductoID]"
+                      cachedDataType="i4"
+                      cachedName="Copy of ProductoID"
+                      externalMetadataColumnId="Package\Cargar producto intermedio\int_productos_G09.Inputs[OLE DB Destination Input].ExternalColumns[ProductoID]"
+                      lineageId="Package\Cargar producto intermedio\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ProductoID]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Cargar producto intermedio\int_productos_G09.Inputs[OLE DB Destination Input].ExternalColumns[DescProducto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="DescProducto" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar producto intermedio\int_productos_G09.Inputs[OLE DB Destination Input].ExternalColumns[PresentacionProducto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="PresentacionProducto" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar producto intermedio\int_productos_G09.Inputs[OLE DB Destination Input].ExternalColumns[TipoProducto]"
+                      dataType="wstr"
+                      length="50"
+                      name="TipoProducto" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar producto intermedio\int_productos_G09.Inputs[OLE DB Destination Input].ExternalColumns[Capacidad]"
+                      dataType="i4"
+                      name="Capacidad" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar producto intermedio\int_productos_G09.Inputs[OLE DB Destination Input].ExternalColumns[Unidad]"
+                      dataType="wstr"
+                      length="5"
+                      name="Unidad" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar producto intermedio\int_productos_G09.Inputs[OLE DB Destination Input].ExternalColumns[EsLata]"
+                      dataType="i4"
+                      name="EsLata" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar producto intermedio\int_productos_G09.Inputs[OLE DB Destination Input].ExternalColumns[CapacidadLitros]"
+                      dataType="numeric"
+                      name="CapacidadLitros"
+                      precision="10"
+                      scale="3" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar producto intermedio\int_productos_G09.Inputs[OLE DB Destination Input].ExternalColumns[ProductoID]"
+                      dataType="i4"
+                      name="ProductoID" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Cargar producto intermedio\int_productos_G09.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Cargar producto intermedio\int_productos_G09.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar producto intermedio\int_productos_G09.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Cargar producto intermedio\int_productos_G09.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Cargar producto intermedio\int_productos_G09.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Cargar producto intermedio\int_productos_G09.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Cargar producto intermedio\stg_productos_G09"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="stg_productos_G09"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[stg_productos_G09]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Cargar producto intermedio\stg_productos_G09.Connections[OleDbConnection]"
+                  connectionManagerID="{C8BA621C-4987-4BF5-A4E5-F8D7A0009803}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[LAPTOP-8R33PR1M.db_staging_2025_G09]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Output].Columns[ProductoID]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Output].ExternalColumns[ProductoID]"
+                      length="50"
+                      lineageId="Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Output].Columns[ProductoID]"
+                      name="ProductoID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Output].Columns[DescProducto]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Output].ExternalColumns[DescProducto]"
+                      length="50"
+                      lineageId="Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Output].Columns[DescProducto]"
+                      name="DescProducto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Output].Columns[PresentacionProducto]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Output].ExternalColumns[PresentacionProducto]"
+                      length="50"
+                      lineageId="Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Output].Columns[PresentacionProducto]"
+                      name="PresentacionProducto"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Output].ExternalColumns[ProductoID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ProductoID" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Output].ExternalColumns[DescProducto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="DescProducto" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Output].ExternalColumns[PresentacionProducto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="PresentacionProducto" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Error Output].Columns[ProductoID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Error Output].Columns[ProductoID]"
+                      name="ProductoID" />
+                    <outputColumn
+                      refId="Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Error Output].Columns[DescProducto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Error Output].Columns[DescProducto]"
+                      name="DescProducto" />
+                    <outputColumn
+                      refId="Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Error Output].Columns[PresentacionProducto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Error Output].Columns[PresentacionProducto]"
+                      name="PresentacionProducto" />
+                    <outputColumn
+                      refId="Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Cargar producto intermedio.Paths[Data Conversion Output]"
+              endId="Package\Cargar producto intermedio\int_productos_G09.Inputs[OLE DB Destination Input]"
+              name="Data Conversion Output"
+              startId="Package\Cargar producto intermedio\Data Conversion.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\Cargar producto intermedio.Paths[Derived Column Output]"
+              endId="Package\Cargar producto intermedio\Data Conversion.Inputs[Data Conversion Input]"
+              name="Derived Column Output"
+              startId="Package\Cargar producto intermedio\Derived Column.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Cargar producto intermedio.Paths[OLE DB Source Output]"
+              endId="Package\Cargar producto intermedio\Derived Column.Inputs[Derived Column Input]"
+              name="OLE DB Source Output"
+              startId="Package\Cargar producto intermedio\stg_productos_G09.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Cargar productos txt en staging"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{6AC1EA65-2479-4455-9CBE-D0DCE43E3051}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Cargar productos txt en staging">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Cargar productos txt en staging\Productos txt"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="11274"
+              name="Productos txt"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Cargar productos txt en staging\Productos txt.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Producto txt]"
+                  connectionManagerRefId="Package.ConnectionManagers[Producto txt]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Cargar productos txt en staging\Productos txt.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar productos txt en staging\Productos txt.Outputs[Flat File Source Output].Columns[PresentacionProducto]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar productos txt en staging\Productos txt.Outputs[Flat File Source Output].ExternalColumns[PresentacionProducto]"
+                      length="50"
+                      lineageId="Package\Cargar productos txt en staging\Productos txt.Outputs[Flat File Source Output].Columns[PresentacionProducto]"
+                      name="PresentacionProducto"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Cargar productos txt en staging\Productos txt.Outputs[Flat File Source Output].Columns[ProductoId]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar productos txt en staging\Productos txt.Outputs[Flat File Source Output].ExternalColumns[ProductoId]"
+                      length="50"
+                      lineageId="Package\Cargar productos txt en staging\Productos txt.Outputs[Flat File Source Output].Columns[ProductoId]"
+                      name="ProductoId"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Cargar productos txt en staging\Productos txt.Outputs[Flat File Source Output].Columns[DescProducto]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar productos txt en staging\Productos txt.Outputs[Flat File Source Output].ExternalColumns[DescProducto]"
+                      length="50"
+                      lineageId="Package\Cargar productos txt en staging\Productos txt.Outputs[Flat File Source Output].Columns[DescProducto]"
+                      name="DescProducto"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Cargar productos txt en staging\Productos txt.Outputs[Flat File Source Output].ExternalColumns[PresentacionProducto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="PresentacionProducto" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar productos txt en staging\Productos txt.Outputs[Flat File Source Output].ExternalColumns[ProductoId]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ProductoId" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar productos txt en staging\Productos txt.Outputs[Flat File Source Output].ExternalColumns[DescProducto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="DescProducto" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Cargar productos txt en staging\Productos txt.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar productos txt en staging\Productos txt.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="1252"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\Cargar productos txt en staging\Productos txt.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\Cargar productos txt en staging\Productos txt.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Cargar productos txt en staging\Productos txt.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Cargar productos txt en staging\Productos txt.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Cargar productos txt en staging\Productos txt.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Cargar productos txt en staging\stg_productos_G09"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="stg_productos_G09"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[stg_productos_G09]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Cargar productos txt en staging\stg_productos_G09.Connections[OleDbConnection]"
+                  connectionManagerID="{C8BA621C-4987-4BF5-A4E5-F8D7A0009803}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[LAPTOP-8R33PR1M.db_staging_2025_G09]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Cargar productos txt en staging\stg_productos_G09.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Cargar productos txt en staging\stg_productos_G09.Inputs[OLE DB Destination Input].Columns[ProductoId]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ProductoId"
+                      externalMetadataColumnId="Package\Cargar productos txt en staging\stg_productos_G09.Inputs[OLE DB Destination Input].ExternalColumns[ProductoID]"
+                      lineageId="Package\Cargar productos txt en staging\Productos txt.Outputs[Flat File Source Output].Columns[ProductoId]" />
+                    <inputColumn
+                      refId="Package\Cargar productos txt en staging\stg_productos_G09.Inputs[OLE DB Destination Input].Columns[DescProducto]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="DescProducto"
+                      externalMetadataColumnId="Package\Cargar productos txt en staging\stg_productos_G09.Inputs[OLE DB Destination Input].ExternalColumns[DescProducto]"
+                      lineageId="Package\Cargar productos txt en staging\Productos txt.Outputs[Flat File Source Output].Columns[DescProducto]" />
+                    <inputColumn
+                      refId="Package\Cargar productos txt en staging\stg_productos_G09.Inputs[OLE DB Destination Input].Columns[PresentacionProducto]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="PresentacionProducto"
+                      externalMetadataColumnId="Package\Cargar productos txt en staging\stg_productos_G09.Inputs[OLE DB Destination Input].ExternalColumns[PresentacionProducto]"
+                      lineageId="Package\Cargar productos txt en staging\Productos txt.Outputs[Flat File Source Output].Columns[PresentacionProducto]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Cargar productos txt en staging\stg_productos_G09.Inputs[OLE DB Destination Input].ExternalColumns[ProductoID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ProductoID" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar productos txt en staging\stg_productos_G09.Inputs[OLE DB Destination Input].ExternalColumns[DescProducto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="DescProducto" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar productos txt en staging\stg_productos_G09.Inputs[OLE DB Destination Input].ExternalColumns[PresentacionProducto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="PresentacionProducto" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Cargar productos txt en staging\stg_productos_G09.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Cargar productos txt en staging\stg_productos_G09.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar productos txt en staging\stg_productos_G09.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Cargar productos txt en staging\stg_productos_G09.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Cargar productos txt en staging\stg_productos_G09.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Cargar productos txt en staging\stg_productos_G09.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Cargar productos txt en staging.Paths[Flat File Source Output]"
+              endId="Package\Cargar productos txt en staging\stg_productos_G09.Inputs[OLE DB Destination Input]"
+              name="Flat File Source Output"
+              startId="Package\Cargar productos txt en staging\Productos txt.Outputs[Flat File Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Tarea ejecutar SQL"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{BE230079-2690-4234-AD06-E7181051D336}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Tarea ejecutar SQL"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C8BA621C-4987-4BF5-A4E5-F8D7A0009803}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE dbo.stg_productos_G09" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncar tabla Producto intermedia"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{7D4DF3C8-0B28-4213-8B95-C64AE6D23519}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncar tabla Producto intermedia"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{1FC87AC0-954A-4E9A-94D7-ACCF9DB7B58C}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE int_productos_G09;&#xA;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción]"
+      DTS:CreationName=""
+      DTS:DTSID="{4A2CE501-1838-4240-825C-633C6042BC3C}"
+      DTS:From="Package\Tarea ejecutar SQL"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción"
+      DTS:To="Package\Cargar productos txt en staging" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{5E36F12B-73D2-4057-844B-A4FE5E802DC5}"
+      DTS:From="Package\Cargar productos txt en staging"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 1"
+      DTS:To="Package\Truncar tabla Producto intermedia" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{ACEFE6B7-1587-4F9F-88BD-C24AE13BDB29}"
+      DTS:From="Package\Cargar producto intermedio"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 4"
+      DTS:To="Package\Carga Dim Producto" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 5]"
+      DTS:CreationName=""
+      DTS:DTSID="{27E16BEE-EBAE-4F4C-9106-A64DC9EBAE3D}"
+      DTS:From="Package\Truncar tabla Producto intermedia"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 5"
+      DTS:To="Package\Cargar producto intermedio" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Esta sección CDATA contiene la información de diseño del paquete. Esta sección incluye información como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
+<!--Si edita manualmente esta sección y comete un error, puede eliminarlo. -->
+<!--El paquete podrá cargarse normalmente, pero se perderá la información de diseño anterior y el diseñador reorganizará los elementos automáticamente en la superficie de diseño.-->
+<Objects
+  Version="8">
+  <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecución.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="172.8,41.6"
+          Id="Package\Carga Dim Producto"
+          TopLeft="400.499978418153,432.766663912468" />
+        <NodeLayout
+          Size="204.8,41.6"
+          Id="Package\Cargar producto intermedio"
+          TopLeft="573.833305559225,322.766664961114" />
+        <NodeLayout
+          Size="223.2,41.6"
+          Id="Package\Cargar productos txt en staging"
+          TopLeft="36.333333287802,106.566666172478" />
+        <NodeLayout
+          Size="168.8,41.6"
+          Id="Package\Tarea ejecutar SQL"
+          TopLeft="5.5,5.5" />
+        <NodeLayout
+          Size="235.2,41.6"
+          Id="Package\Truncar tabla Producto intermedia"
+          TopLeft="87.166662204597,199.633331983354" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción]"
+          TopLeft="89.9,47.1">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="58.033333287802,59.466666172478"
+              Start="0,0"
+              End="58.033333287802,51.966666172478">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.733333086239" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,25.733333086239"
+                    Point2="0,29.733333086239"
+                    Point3="4,29.733333086239" />
+                  <mssgle:LineSegment
+                    End="54.033333287802,29.733333086239" />
+                  <mssgle:CubicBezierSegment
+                    Point1="54.033333287802,29.733333086239"
+                    Point2="58.033333287802,29.733333086239"
+                    Point3="58.033333287802,33.733333086239" />
+                  <mssgle:LineSegment
+                    End="58.033333287802,51.966666172478" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 1]"
+          TopLeft="147.933333287802,148.166666172478">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="56.833328916795,51.466665810876"
+              Start="0,0"
+              End="56.833328916795,43.966665810876">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.733332905438" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,21.733332905438"
+                    Point2="0,25.733332905438"
+                    Point3="4,25.733332905438" />
+                  <mssgle:LineSegment
+                    End="52.833328916795,25.733332905438" />
+                  <mssgle:CubicBezierSegment
+                    Point1="52.833328916795,25.733332905438"
+                    Point2="56.833328916795,25.733332905438"
+                    Point3="56.833328916795,29.733332905438" />
+                  <mssgle:LineSegment
+                    End="56.833328916795,43.966665810876" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 4]"
+          TopLeft="676.233305559225,364.366664961114">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-189.333327141072,68.3999989513542"
+              Start="0,0"
+              End="-189.333327141072,60.8999989513542">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.1999994756771" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,30.1999994756771"
+                    Point2="0,34.1999994756771"
+                    Point3="-4,34.1999994756771" />
+                  <mssgle:LineSegment
+                    End="-185.333327141072,34.1999994756771" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-185.333327141072,34.1999994756771"
+                    Point2="-189.333327141072,34.1999994756771"
+                    Point3="-189.333327141072,38.1999994756771" />
+                  <mssgle:LineSegment
+                    End="-189.333327141072,60.8999989513542" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 5]"
+          TopLeft="204.766662204597,241.233331983354">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="438.666643354628,81.5333329777598"
+              Start="0,0"
+              End="438.666643354628,74.0333329777598">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,44.5407749821081" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,44.5407749821081"
+                    Point2="0,48.5407749821081"
+                    Point3="4,48.5407749821081" />
+                  <mssgle:LineSegment
+                    End="434.666643354628,48.5407749821081" />
+                  <mssgle:CubicBezierSegment
+                    Point1="434.666643354628,48.5407749821081"
+                    Point2="438.666643354628,48.5407749821081"
+                    Point3="438.666643354628,52.5407749821081" />
+                  <mssgle:LineSegment
+                    End="438.666643354628,74.0333329777598" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Carga Dim Producto">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="208,41.6"
+          Id="Package\Carga Dim Producto\Slowly Changing Dimension"
+          TopLeft="195.7,107.1" />
+        <NodeLayout
+          Size="166.4,41.6"
+          Id="Package\Carga Dim Producto\int_productos_G09"
+          TopLeft="216.5,5.49999999999984" />
+        <EdgeLayout
+          Id="Package\Carga Dim Producto.Paths[OLE DB Source Output]"
+          TopLeft="299.7,47.0999999999998">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="150.4,41.6"
+          Id="Package\Carga Dim Producto\Insertar destino"
+          TopLeft="5.5000000000001,208.7" />
+        <EdgeLayout
+          Id="Package\Carga Dim Producto.Paths[New Output]"
+          TopLeft="249.7,148.7">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-169,60"
+              Start="0,0"
+              End="-169,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.506329113924" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.506329113924"
+                    Point2="0,20.506329113924"
+                    Point3="-4,20.506329113924" />
+                  <mssgle:LineSegment
+                    End="-165,20.506329113924" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-165,20.506329113924"
+                    Point2="-169,20.506329113924"
+                    Point3="-169,24.506329113924" />
+                  <mssgle:LineSegment
+                    End="-169,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-111.59138671875,25.506329113924,54.1827734375,11.43359375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="167.2,41.6"
+          Id="Package\Carga Dim Producto\OLE DB Command"
+          TopLeft="216.1,208.7" />
+        <EdgeLayout
+          Id="Package\Carga Dim Producto.Paths[Inferred Member Updates Output]"
+          TopLeft="299.7,148.7">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-74.40298828125,20.4208984375,148.8059765625,11.658203125"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="176,41.6"
+          Id="Package\Carga Dim Producto\OLE DB Command 1"
+          TopLeft="443.7,208.7" />
+        <EdgeLayout
+          Id="Package\Carga Dim Producto.Paths[Changing Attribute Updates Output]"
+          TopLeft="349.7,148.7">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="182,60"
+              Start="0,0"
+              End="182,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.506329113924" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.506329113924"
+                    Point2="0,20.506329113924"
+                    Point3="4,20.506329113924" />
+                  <mssgle:LineSegment
+                    End="178,20.506329113924" />
+                  <mssgle:CubicBezierSegment
+                    Point1="178,20.506329113924"
+                    Point2="182,20.506329113924"
+                    Point3="182,24.506329113924" />
+                  <mssgle:LineSegment
+                    End="182,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="12.46609375,25.506329113924,157.0678125,11.6630859375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga Dim Producto\int_productos_G09">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga Dim Producto\Slowly Changing Dimension">
+    <Properties>
+      <Property>
+        <Name>SCDMetadata</Name>
+        <Value
+          type="q2:string">&lt;?xml version="1.0" encoding="utf-16"?&gt;
+&lt;SCDWizardMetadata xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
+  &lt;ConnectionID&gt;{82032079-3C2A-4718-8603-13FDEDB38E86}&lt;/ConnectionID&gt;
+  &lt;TableName&gt;[dbo].[Dim_productos_G09]&lt;/TableName&gt;
+  &lt;InputToColumnsCollection&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;int_productos_G09.Outputs[OLE DB Source Output].Columns[Capacidad]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;Capacidad&lt;/ColumnName&gt;
+      &lt;KeyType&gt;BusinessKey&lt;/KeyType&gt;
+      &lt;ChangeType&gt;None&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;int_productos_G09.Outputs[OLE DB Source Output].Columns[CapacidadLitros]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;CapacidadLitros&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;int_productos_G09.Outputs[OLE DB Source Output].Columns[DescProducto]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;DescProducto&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;int_productos_G09.Outputs[OLE DB Source Output].Columns[EsLata]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;EsLata&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;int_productos_G09.Outputs[OLE DB Source Output].Columns[PresentacionProducto]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;PresentacionProducto&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;int_productos_G09.Outputs[OLE DB Source Output].Columns[ProductoID]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;ProductoID&lt;/ColumnName&gt;
+      &lt;KeyType&gt;BusinessKey&lt;/KeyType&gt;
+      &lt;ChangeType&gt;None&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;int_productos_G09.Outputs[OLE DB Source Output].Columns[TipoProducto]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;TipoProducto&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;int_productos_G09.Outputs[OLE DB Source Output].Columns[Unidad]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;Unidad&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+  &lt;/InputToColumnsCollection&gt;
+  &lt;GeneratedComponentsIdentificationStrings&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;Insertar destino&lt;/anyType&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;OLE DB Command&lt;/anyType&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;OLE DB Command 1&lt;/anyType&gt;
+  &lt;/GeneratedComponentsIdentificationStrings&gt;
+  &lt;FailFixedAttribute&gt;false&lt;/FailFixedAttribute&gt;
+  &lt;FailChangeAttribute&gt;false&lt;/FailChangeAttribute&gt;
+  &lt;UseStartEndDate&gt;false&lt;/UseStartEndDate&gt;
+  &lt;CurrentIndicatorColumn /&gt;
+  &lt;InferredIndicatorColumn /&gt;
+  &lt;ValueCurrent /&gt;
+  &lt;ValueExpired /&gt;
+  &lt;StartDateColumn /&gt;
+  &lt;EndDateColumn /&gt;
+  &lt;DateVariable /&gt;
+  &lt;EnableInferredSupport&gt;true&lt;/EnableInferredSupport&gt;
+&lt;/SCDWizardMetadata&gt;</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Cargar producto intermedio">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="168.8,41.6"
+          Id="Package\Cargar producto intermedio\stg_productos_G09"
+          TopLeft="380.499994412065,79.4999988973141" />
+        <NodeLayout
+          Size="166.4,41.6"
+          Id="Package\Cargar producto intermedio\int_productos_G09"
+          TopLeft="629.16664886309,297.43333011753" />
+        <NodeLayout
+          Size="152.8,41.6"
+          Id="Package\Cargar producto intermedio\Derived Column"
+          TopLeft="393.499994665384,185.499997764826" />
+        <EdgeLayout
+          Id="Package\Cargar producto intermedio.Paths[OLE DB Source Output]"
+          TopLeft="467.399994538725,121.099998897314">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,64.3999988675118"
+              Start="0,0"
+              End="0,56.8999988675118">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,56.8999988675118" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="156,41.6"
+          Id="Package\Cargar producto intermedio\Data Conversion"
+          TopLeft="447.166642535065,265.747153127592" />
+        <EdgeLayout
+          Id="Package\Cargar producto intermedio.Paths[Derived Column Output]"
+          TopLeft="469.899994665384,227.099997764826">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="55.2666478696808,38.6471553627665"
+              Start="0,0"
+              End="55.2666478696808,31.1471553627665">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.3235776813832" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,15.3235776813832"
+                    Point2="0,19.3235776813832"
+                    Point3="4,19.3235776813832" />
+                  <mssgle:LineSegment
+                    End="51.2666478696808,19.3235776813832" />
+                  <mssgle:CubicBezierSegment
+                    Point1="51.2666478696808,19.3235776813832"
+                    Point2="55.2666478696808,19.3235776813832"
+                    Point3="55.2666478696808,23.3235776813832" />
+                  <mssgle:LineSegment
+                    End="55.2666478696808,31.1471553627665" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Cargar producto intermedio.Paths[Data Conversion Output]"
+          TopLeft="603.166642535065,286.547153127592">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="26.0000063280254,31.6861769899375"
+              Start="0,0"
+              End="18.5000063280254,31.6861769899375">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="9.0000031640127,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="9.0000031640127,0"
+                    Point2="13.0000031640127,0"
+                    Point3="13.0000031640127,4" />
+                  <mssgle:LineSegment
+                    End="13.0000031640127,27.6861769899375" />
+                  <mssgle:CubicBezierSegment
+                    Point1="13.0000031640127,27.6861769899375"
+                    Point2="13.0000031640127,31.6861769899375"
+                    Point3="17.0000031640127,31.6861769899375" />
+                  <mssgle:LineSegment
+                    End="18.5000063280254,31.6861769899375" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Cargar producto intermedio\stg_productos_G09">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Cargar producto intermedio\int_productos_G09">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Cargar productos txt en staging">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="168.8,41.6"
+          Id="Package\Cargar productos txt en staging\stg_productos_G09"
+          TopLeft="181.999992750585,157.633332023091" />
+        <NodeLayout
+          Size="139.2,41.6"
+          Id="Package\Cargar productos txt en staging\Productos txt"
+          TopLeft="160.499991531174,34.9666664617591" />
+        <EdgeLayout
+          Id="Package\Cargar productos txt en staging.Paths[Flat File Source Output]"
+          TopLeft="230.099991531174,76.5666664617592">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="36.3000012194116,81.0666655613317"
+              Start="0,0"
+              End="36.3000012194116,73.5666655613317">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,36.5333327806658" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,36.5333327806658"
+                    Point2="0,40.5333327806658"
+                    Point3="4,40.5333327806658" />
+                  <mssgle:LineSegment
+                    End="32.3000012194116,40.5333327806658" />
+                  <mssgle:CubicBezierSegment
+                    Point1="32.3000012194116,40.5333327806658"
+                    Point2="36.3000012194116,40.5333327806658"
+                    Point3="36.3000012194116,44.5333327806658" />
+                  <mssgle:LineSegment
+                    End="36.3000012194116,73.5666655613317" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Cargar productos txt en staging\stg_productos_G09">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga Dim Producto\Insertar destino">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

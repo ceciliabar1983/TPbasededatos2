@@ -1,0 +1,14 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="MySQL Geronuevo"
+  DTS:DTSID="{478A453C-458A-4E6C-B3A0-0087C0C57472}"
+  DTS:CreationName="ADO.NET:System.Data.Odbc.OdbcConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectionString="uid=tuia_alumnos;Dsn=MySQL Geronuevo;">
+      <DTS:Password
+        DTS:Name="pwd"
+        Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAdQhXk7jkkEqiZSS5p1P8EQAAAAACAAAAAAAQZgAAAAEAACAAAAD5H+SAb6K9OfLEAPXPTUIINrQBv0pKAb8KZFEeAhtGrAAAAAAOgAAAAAIAACAAAAD+QK2fOuZ/KYt9/S82Y/gpM0P42mtYm1pmhVLyDPfqgXAAAABD7h1/Y9RCPxHPQCKKx/QMvVdhHP5C+3OTRg2HPGPaLwp726KxAMNJ0R8idkhJYCbcvyPf+88mhDZzpWbDDvuKXNucgvmfhk3H1KPy8K/IZnK488z/Miv8rZhW8mpMFZM4wtPF6EeUKkJwM3b9Fp5xQAAAAEUyulih7H3so5P9U0jXnFFMgeVbatfpzZqsr8qexmUyXAYxja1jc9rpN1mTNgmN7wH6D7Frl8ETw+Csn5s9yxY=</DTS:Password>
+    </DTS:ConnectionManager>
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

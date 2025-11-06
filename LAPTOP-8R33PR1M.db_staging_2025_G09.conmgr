@@ -1,0 +1,12 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="LAPTOP-8R33PR1M.db_staging_2025_G09"
+  DTS:DTSID="{C8BA621C-4987-4BF5-A4E5-F8D7A0009803}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=LAPTOP-8R33PR1M;Initial Catalog=db_staging_2025_G09;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-TP BASEDATOS2 2025 G09-{C8BA621C-4987-4BF5-A4E5-F8D7A0009803}LAPTOP-8R33PR1M.db_staging_2025_G09;Auto Translate=False;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>
